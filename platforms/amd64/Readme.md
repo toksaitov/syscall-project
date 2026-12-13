@@ -14,7 +14,7 @@ If you have an x86-64 CPU and virtualization technologies are enabled in your fi
 In each file, replace the word `tcg` on line 17 or 23 with:
 
 * `whpx,kernel-irqchip=off` if you are on Windows 10+ with Hyper-V [enabled](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v)
-* `hvf` if you are on macOS 15.6+
+* `hvf` if you are on macOS 15.6+ with an Intel CPU. On Apple Silicon Macs (M1, M2, and later), keep `tcg`, because Apple's hypervisor cannot run x86-64 systems.
 * `kvm` if you are on GNU/Linux and have the `qemu-kvm` package installed
 
 If you cannot enable virtualization on your computer or are using lab machines, retain the `tcg` on line 17 or 23 in all the files. Note that QEMU will run as an emulator in this case, and the emulation process will be slower compared to virtualization. The steps below may consequently take more time.
@@ -54,37 +54,37 @@ Now, with or without virtualization, proceed with the steps below:
 
         ./start_installation.sh
 
-8. Select the `Install` option (not the `Graphical Install` option if present) in the bootloader. Use `Arrow` keys or `Backspace` to navigate the screen. Follow the installation steps provided. It's recommended to close QEMU after the first successful reboot during the installation, and boot Debian for the first time using the `./start.sh` script.
+8. The installer starts right away; there is no boot menu. Use the `Arrow` keys, `Tab`, or `Backspace` to navigate the screen and `Space` to select options. Follow the installation steps provided. On the screen that asks whether to write the changes to disks, select `Yes`, because the default is `No`. It's recommended to close QEMU after the first successful reboot during the installation, and boot Debian for the first time using the `./start.sh` script.
 
-![Step 1](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/01.png)
-![Step 2](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/02.png)
-![Step 3](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/03.png)
-![Step 4](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/04.png)
-![Step 5](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/05.png)
-![Step 6](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/06.png)
-![Step 7](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/07.png)
-![Step 8](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/08.png)
-![Step 9](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/09.png)
-![Step 10](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/10.png)
-![Step 11](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/11.png)
-![Step 12](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/12.png)
-![Step 13](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/13.png)
-![Step 14](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/14.png)
-![Step 15](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/15.png)
-![Step 16](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/16.png)
-![Step 17](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/17.png)
-![Step 18](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/18.png)
-![Step 19](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/19.png)
-![Step 20](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/20.png)
-![Step 21](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/21.png)
-![Step 22](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/22.png)
-![Step 23](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/23.png)
-![Step 24](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/24.png)
-![Step 25](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/25.png)
+![Step 1](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/01.png)
+![Step 2](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/02.png)
+![Step 3](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/03.png)
+![Step 4](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/04.png)
+![Step 5](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/05.png)
+![Step 6](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/06.png)
+![Step 7](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/07.png)
+![Step 8](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/08.png)
+![Step 9](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/09.png)
+![Step 10](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/10.png)
+![Step 11](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/11.png)
+![Step 12](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/12.png)
+![Step 13](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/13.png)
+![Step 14](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/14.png)
+![Step 15](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/15.png)
+![Step 16](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/16.png)
+![Step 17](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/17.png)
+![Step 18](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/18.png)
+![Step 19](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/19.png)
+![Step 20](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/20.png)
+![Step 21](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/21.png)
+![Step 22](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/22.png)
+![Step 23](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/23.png)
+![Step 24](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/24.png)
+![Step 25](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/25.png)
 
-When prompted by the installer, reboot. Afterward, the installer will restart. Shut down QEMU, then boot Debian using the `./start.sh` script.
+When prompted by the installer, reboot. Afterward, the installer will restart. Shut down QEMU by closing its window, or by pressing `Ctrl+A` and then `X` if QEMU runs inside your terminal. Then boot Debian using the `./start.sh` script.
 
-![Step 26](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2025/syscall-project/amd64/26.png)
+![Step 26](https://raw.githubusercontent.com/rachmiroff/images/refs/heads/main/auca/com-341/fall-2026/syscall-project/amd64/26.png)
 
 ## Starting and Stopping the System
 
@@ -103,12 +103,16 @@ echo $PATH
 export PATH=$PATH:`cd ../../qemu; pwd`
 ```
 
+If QEMU reports that it could not set up a host forwarding rule, another program or your operating system has already taken or reserved port 2222. Replace `2222` in `start.sh` and `start_installation.sh` with a free port number and use that port to connect with `ssh` or `scp`.
+
 To power off the system and exit QEMU:
 
 ```bash
 # After logging in with the username and password specified during installation
 sudo systemctl poweroff
 ```
+
+If the system stops responding, close the QEMU window, or press `Ctrl+A` and then `X` if QEMU runs inside your terminal.
 
 ## Installing Additional Software
 

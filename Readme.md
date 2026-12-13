@@ -25,7 +25,7 @@ In this project, you will:
 
 ## Required Tools
 
-On your host machine, you will need a GNU/Linux environment with basic Unix command-line utilities and an SSH client to connect to the emulated systems. You will also need the [QEMU](https://en.wikipedia.org/wiki/QEMU) emulator packages installed. On the latest Ubuntu distributions, packages such as `qemu-system` and `qemu-utils` are necessary. You may also find the `scp` program useful for transferring files between host and guest operating systems.
+On your computer, you will need a terminal with basic Unix command-line utilities, an SSH client to connect to the emulated systems, and the [QEMU](https://en.wikipedia.org/wiki/QEMU) emulator. On Windows, use the Bash shell bundled with Git for Windows; the project includes a script that downloads QEMU. On macOS, install QEMU with Homebrew. On GNU/Linux, install the QEMU packages of your distribution (on Ubuntu, `qemu-system` and `qemu-utils`). You may also find the `scp` program useful for transferring files between host and guest operating systems.
 
 ## Part #1
 
@@ -41,12 +41,12 @@ The goal of the first task is to prepare execution environments for the second a
 
     Incorrect data specified during the installation process of the x86-64 and ARM64 versions of Debian will result in incorrect files for submission and zero points for this part. Hence, please provide accurate full name, login, and password.
 
-2. Place the `/etc/shadow` file from the x86-64 and ARM64 environments into the appropriate `platforms/<arch>/` directories under the name `shadow`. You should get the following new files in your repository:
+2. Place the `/etc/shadow` file from the x86-64 and ARM64 environments into the appropriate `platforms/<arch>/` directories under the name `shadow`. Only the administrator can read this file, so use `sudo` inside Debian. You should get the following new files in your repository:
 
     * `platforms/amd64/shadow`
     * `platforms/arm64/shadow`
 
-3. Put the output of the `dmesg` command from the x86-64 and ARM64 environments into the `platforms/<arch>/` directories under the name `dmesg`. You should acquire and submit the following additional files through your repository:
+3. Put the output of the `dmesg` command from the x86-64 and ARM64 environments into the `platforms/<arch>/` directories under the name `dmesg`. This command also needs `sudo`. You should acquire and submit the following additional files through your repository:
 
     * `platforms/amd64/dmesg`
     * `platforms/arm64/dmesg`

@@ -6,8 +6,8 @@ EFI_FIRMWARE_VARS='AAVMF_VARS.fd'
 LINUX_KERNEL='vmlinuz'
 LINUX_RAMDISK='initrd.gz'
 
-URL="https://www.dropbox.com/scl/fi/qn44feqdw0zr3twcbd96o/$FIRMWARE_ARCHIVE?rlkey=1ci5wuxktia2lr2keo1lcr8nb&dl=1"
-curl --location -C - --output "$FIRMWARE_ARCHIVE" "$URL"
+URL="https://www.dropbox.com/scl/fi/1lz5igeh9a4435bx1evr2/$FIRMWARE_ARCHIVE?rlkey=wcpc8y68xuu84n3qzk6j6vlp8&dl=1"
+curl --fail --location -C - --output "$FIRMWARE_ARCHIVE" "$URL"
 
 test -e "$EFI_FIRMWARE_CODE" && mv "$EFI_FIRMWARE_CODE" "$EFI_FIRMWARE_CODE".old
 test -e "$EFI_FIRMWARE_VARS" && mv "$EFI_FIRMWARE_VARS" "$EFI_FIRMWARE_VARS".old

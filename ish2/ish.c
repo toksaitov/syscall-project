@@ -312,16 +312,6 @@ int main(int argc, char **argv, char **envp)
             }
         }
 
-        if (is_pipe) {
-            // TODO: Finish the process from the previous TODO by closing the
-            //       `pipe_stdin_descriptors` and `pipe_stdout_descriptors` for
-            //       the last pipe descriptors. They should be at index
-            //       `pipe_member_count - 2` in `pipe_stdin_descriptors` and
-            //       `pipe_stdout_descriptors` arrays.
-            // ?
-
-        }
-
         // TODO: Wait with the `waitpid` system call for all the child
         //       processes. You will have to call this function multiple times
         //       in a loop for all the pipe member indices for every positive

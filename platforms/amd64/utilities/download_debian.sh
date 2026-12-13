@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-DEBIAN='debian-13.1.0-amd64-netinst.iso'
-URL="https://www.dropbox.com/scl/fi/knyrl5853tvg57yfivb8a/$DEBIAN?rlkey=xx34yfv5b3pbixndzkwjfhln8&dl=1"
+DEBIAN='debian-13.7.0-amd64-netinst.iso'
+URL="https://www.dropbox.com/scl/fi/8ix997abqd4dsynk3prbj/$DEBIAN?rlkey=cvf2sccelt88ksdp8fqo0tja4&dl=1"
 
-curl --location -C - --output "$DEBIAN" "$URL"
+curl --fail --location -C - --output "$DEBIAN" "$URL"
